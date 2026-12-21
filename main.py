@@ -1,14 +1,15 @@
 """Entry for "Funniest Excuse for Sleeping Through Your Alarm" on make.fun.
 
-The sleeper did hear the alarm. They took the ringing for a phone call,
-and since nobody answers calls any more, they did what they always do.
+The sleeper did hear the alarm. The neighbor's went off a minute earlier,
+and getting up now would look like following Doug's lead, which is not
+happening.
 """
 
 import os
 import sys
 
 LIMIT = 140  # the scorer accepts 1 to 140 characters
-EXCUSE = "I heard it, but I thought it was someone calling, so I let it go to voicemail like always."
+EXCUSE = "My neighbor's alarm went off first, and I'm not getting up just because Doug did."
 
 
 def why_invalid(text):
