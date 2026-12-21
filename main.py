@@ -1,15 +1,14 @@
 """Entry for "Funniest Excuse for Sleeping Through Your Alarm" on make.fun.
 
-The sleeper did hear the alarm. The neighbor's went off a minute earlier,
-and getting up now would look like following Doug's lead, which is not
-happening.
+The alarm is labeled "Gym", a word the sleeper has spent years learning
+to ignore, so the training finally paid off at 7 a.m.
 """
 
 import os
 import sys
 
 LIMIT = 140  # the scorer accepts 1 to 140 characters
-EXCUSE = "My neighbor's alarm went off first, and I'm not getting up just because Doug did."
+EXCUSE = "I named the alarm 'Gym,' and I've spent years training myself to ignore that word."
 
 
 def why_invalid(text):
