@@ -9,7 +9,7 @@ from pathlib import Path
 
 MAX_CHARS = 140
 
-LINE = "I heard it, but I thought someone was calling, so I let it go to voicemail like always."
+LINE = "I heard it, but I thought it was someone calling, so I let it go to voicemail like always."
 
 
 def problems(line: str) -> list[str]:

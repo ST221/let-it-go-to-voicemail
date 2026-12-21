@@ -6,7 +6,7 @@
 
 An excuse for sleeping through the alarm that is, technically, true.
 
-> I heard it, but I thought someone was calling, so I let it go to voicemail like always.
+> I heard it, but I thought it was someone calling, so I let it go to voicemail like always.
 
 ## Run
 
@@ -14,4 +14,4 @@ An excuse for sleeping through the alarm that is, technically, true.
 MAKEFUN_OUTPUT_DIR=out python3 main.py && cat out/entry.txt
 ```
 
-`main.py` checks that the line is one non-empty line within the contest's character limit, then writes it to `entry.txt`. It uses only the standard library.
+`main.py` checks that the line is one non-empty line within the contest's 140-character limit, then writes it to `entry.txt`. Standard library only.
