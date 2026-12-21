@@ -8,10 +8,10 @@ An excuse for sleeping through the alarm that is, technically, true.
 
 > I heard it, but I thought it was someone calling, so I let it go to voicemail like always.
 
-## Run
+## Try it
 
 ```
-MAKEFUN_OUTPUT_DIR=out python3 main.py && cat out/entry.txt
+MAKEFUN_OUTPUT_DIR=./demo python3 main.py; cat ./demo/entry.txt
 ```
 
-`main.py` checks that the line is one non-empty line within the contest's 140-character limit, then writes it to `entry.txt`. Standard library only.
+The script refuses to write anything blank, multi-line or over 140 characters, writes the excuse to `entry.txt`, and reads it back to be sure. No dependencies.

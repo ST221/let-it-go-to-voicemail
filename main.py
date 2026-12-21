@@ -1,37 +1,40 @@
-"""Writes an excuse for sleeping through the alarm to entry.txt.
+"""Entry for "Funniest Excuse for Sleeping Through Your Alarm" on make.fun.
 
-The sleeper did hear the alarm. They took it for a phone call, and they
-never answer phone calls, so the excuse ends on a habit everyone shares.
+The sleeper did hear the alarm. They took the ringing for a phone call,
+and since nobody answers calls any more, they did what they always do.
 """
 
 import os
-from pathlib import Path
+import sys
 
-MAX_CHARS = 140
-
-LINE = "I heard it, but I thought it was someone calling, so I let it go to voicemail like always."
-
-
-def problems(line: str) -> list[str]:
-    """Lists what is wrong with the line; empty means it may be entered."""
-    found = []
-    if not line.strip():
-        found.append("the line is empty")
-    if len(line) > MAX_CHARS:
-        found.append(f"{len(line)} characters, limit {MAX_CHARS}")
-    if len(line.splitlines()) != 1:
-        found.append("the line must be one line")
-    return found
+LIMIT = 140  # the scorer accepts 1 to 140 characters
+EXCUSE = "I heard it, but I thought it was someone calling, so I let it go to voicemail like always."
 
 
-def main() -> None:
-    found = problems(LINE)
-    if found:
-        raise SystemExit("line refused: " + "; ".join(found))
-    out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out.mkdir(parents=True, exist_ok=True)
-    (out / "entry.txt").write_text(LINE, encoding="utf-8")
+def why_invalid(text):
+    """Returns the reason the scorer would refuse text, or None if it is fine."""
+    if not text.strip():
+        return "it is blank"
+    if "\n" in text or "\r" in text:
+        return "it spans more than one line"
+    if len(text) > LIMIT:
+        return "it has %d characters, over the %d allowed" % (len(text), LIMIT)
+    return None
+
+
+def write_entry():
+    reason = why_invalid(EXCUSE)
+    if reason:
+        sys.exit("not writing entry.txt: " + reason)
+    folder = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(folder, exist_ok=True)
+    path = os.path.join(folder, "entry.txt")
+    with open(path, "w", encoding="utf-8", newline="") as handle:
+        handle.write(EXCUSE)
+    with open(path, encoding="utf-8", newline="") as handle:
+        if handle.read() != EXCUSE:
+            sys.exit("entry.txt does not read back as the excuse")
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()
